@@ -2,57 +2,34 @@ using UnityEngine;
 
 public class FeedController : MonoBehaviour
 {
-    public GameObject petObject;     // Cube or model
-    public PetStats petStats;        // PetStatsObject
-    public int feedAmount = 10;
-    public int cleanAmount = 10;
-    public int happinessAmount = 10;
+    public PetStats petStats;
 
-    // FEED
-    public void FeedPet()
+    public int feedEnergyGain = 10;
+    public int feedHappinessGain = 5;
+    public int feedCleanlinessLoss = 5;
+
+    public int cleanCleanlinessGain = 15;
+    public int cleanHappinessGain = 2;
+
+    public int playHappinessGain = 15;
+    public int playEnergyCost = 5;
+
+    public void BabyFeed()
     {
-        if (petStats == null)
-        {
-            Debug.LogError("PetStats is missing!");
-            return;
-        }
-
-        petStats.hunger += feedAmount;
-        if (petStats.hunger > 100) petStats.hunger = 100;
-
-        petStats.UpdateUI();
-        Debug.Log("Pet fed!");
+        petStats.AddEnergy(feedEnergyGain);
+        petStats.AddHappiness(feedHappinessGain);
+        petStats.AddCleanliness(-feedCleanlinessLoss);
     }
 
-    // CLEAN
-    public void CleanPet()
+    public void BabyClean()
     {
-        if (petStats == null)
-        {
-            Debug.LogError("PetStats is missing!");
-            return;
-        }
-
-        petStats.cleanliness += cleanAmount;
-        if (petStats.cleanliness > 100) petStats.cleanliness = 100;
-
-        petStats.UpdateUI();
-        Debug.Log("Pet cleaned!");
+        petStats.AddCleanliness(cleanCleanlinessGain);
+        petStats.AddHappiness(cleanHappinessGain);
     }
 
-    // PLAY
-    public void PlayWithPet()
+    public void BabyPlay()
     {
-        if (petStats == null)
-        {
-            Debug.LogError("PetStats is missing!");
-            return;
-        }
-
-        petStats.happiness += happinessAmount;
-        if (petStats.happiness > 100) petStats.happiness = 100;
-
-        petStats.UpdateUI();
-        Debug.Log("Pet played!");
+        petStats.AddHappiness(playHappinessGain);
+        petStats.AddEnergy(-playEnergyCost);
     }
 }
